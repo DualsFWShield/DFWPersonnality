@@ -1,0 +1,104 @@
+/* ==========================================================================
+   dfws-adapter.css — DFWS-Core Integration Layer for DFWPersona
+   ========================================================================== */
+
+:root[data-dfws-app="dfwpersona"] {
+  --dfws-z-backdrop: 890;
+  --dfws-z-modal: 900;
+  --dfws-z-switcher: 950;
+  --dfws-z-toast: 1000;
+}
+
+:root[data-dfws-app="dfwpersona"],
+:root[data-dfws-app="dfwpersona"] body,
+:root[data-dfws-app="dfwpersona"] body.dark-mode {
+  --primary-color: var(--dfws-accent);
+  --text-color: var(--dfws-text);
+  --bg-color: var(--dfws-bg);
+  --card-bg: var(--dfws-surface);
+  --border-color: var(--dfws-border);
+}
+
+:root[data-dfws-app="dfwpersona"] body {
+  background-color: var(--dfws-bg);
+  color: var(--dfws-text);
+  font-family: var(--dfws-font-main);
+  padding-top: var(--dfws-safe-top);
+  padding-bottom: var(--dfws-safe-bottom);
+}
+
+/* Sliding pill bars */
+:root[data-dfws-app="dfwpersona"] .nav-container.has-sliding-pill,
+:root[data-dfws-app="dfwpersona"] .types-tabs.has-sliding-pill {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:root[data-dfws-app="dfwpersona"] .nav-container.has-sliding-pill .nav-btn,
+:root[data-dfws-app="dfwpersona"] .types-tabs.has-sliding-pill .tab-btn {
+  position: relative;
+  z-index: 2;
+  border-radius: 999px;
+}
+
+:root[data-dfws-app="dfwpersona"] .nav-container.has-sliding-pill .nav-btn.active,
+:root[data-dfws-app="dfwpersona"] .types-tabs.has-sliding-pill .tab-btn.active,
+:root[data-dfws-app="dfwpersona"] .nav-container.has-sliding-pill .nav-btn.is-pill-hover,
+:root[data-dfws-app="dfwpersona"] .types-tabs.has-sliding-pill .tab-btn.is-pill-hover {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Liquid Glass */
+:root[data-dfws-app="dfwpersona"][data-dfws-style="liquid-glass"] .main-header {
+  background: var(--dfws-lg-surface-strong, var(--dfws-surface-glass)) !important;
+  border: 1px solid var(--dfws-lg-border-chrome, var(--dfws-border-strong)) !important;
+  backdrop-filter: var(--dfws-lg-backdrop-filter, var(--dfws-lg-blur, blur(22px) saturate(185%)));
+  -webkit-backdrop-filter: var(--dfws-lg-backdrop-filter, var(--dfws-lg-blur, blur(22px) saturate(185%)));
+  box-shadow: var(--dfws-lg-specular), var(--dfws-lg-shadow);
+  border-radius: 999px;
+  margin: 10px 14px;
+}
+
+:root[data-dfws-app="dfwpersona"][data-dfws-style="liquid-glass"] .test-card,
+:root[data-dfws-app="dfwpersona"][data-dfws-style="liquid-glass"] .type-group {
+  background: var(--dfws-lg-surface, var(--dfws-surface));
+  border: 1px solid var(--dfws-lg-border, var(--dfws-border));
+  box-shadow: var(--dfws-lg-card-specular), var(--dfws-lg-card-shadow);
+}
+
+/* Nothing OS */
+:root[data-dfws-app="dfwpersona"][data-dfws-style="nothing"] .main-header,
+:root[data-dfws-app="dfwpersona"][data-dfws-style="nothing"] .test-card,
+:root[data-dfws-app="dfwpersona"][data-dfws-style="nothing"] .type-group {
+  background: #121212 !important;
+  border: 1px solid #262626 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+:root[data-dfws-app="dfwpersona"][data-dfws-style="nothing"][data-dfws-scheme="light"] .main-header,
+:root[data-dfws-app="dfwpersona"][data-dfws-style="nothing"][data-dfws-scheme="light"] .test-card,
+:root[data-dfws-app="dfwpersona"][data-dfws-style="nothing"][data-dfws-scheme="light"] .type-group {
+  background: #f5f5f5 !important;
+  border-color: #d4d4d4 !important;
+}
+
+/* Flat */
+:root[data-dfws-app="dfwpersona"][data-dfws-style="flat"] .main-header,
+:root[data-dfws-app="dfwpersona"][data-dfws-style="flat"] .test-card,
+:root[data-dfws-app="dfwpersona"][data-dfws-style="flat"] .type-group {
+  background: var(--dfws-surface) !important;
+  border: 1px solid var(--dfws-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Neon */
+:root[data-dfws-app="dfwpersona"][data-dfws-style="neon"] .main-header,
+:root[data-dfws-app="dfwpersona"][data-dfws-style="neon"] .test-card {
+  border-color: color-mix(in srgb, var(--dfws-accent) 48%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--dfws-accent) 22%, transparent);
+}

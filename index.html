@@ -1,9 +1,20 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html
+    lang="fr"
+    data-dfws-app="dfwpersona"
+    data-dfws-default-style="liquid-glass"
+    data-dfws-default-preset="iris-void"
+    data-dfws-default-accent="#EC4899"
+>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-t="title">PersonnalityTest</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-t="title">DFWPersona — Psychometric Suite</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#08080f" id="meta-theme-color">
+    <script>(function(){try{var r=document.documentElement,id=r.getAttribute('data-dfws-app')||'dfwpersona',s=JSON.parse(localStorage.getItem('dfws_theme_v1_'+id)||localStorage.getItem('dfws_theme_v1_shared')||'{}');r.setAttribute('data-dfws-style',s.style||r.getAttribute('data-dfws-default-style')||'liquid-glass');r.setAttribute('data-dfws-preset',s.preset||r.getAttribute('data-dfws-default-preset')||'iris-void');if(s.preset==='light')r.setAttribute('data-dfws-scheme','light');}catch(_){}})();</script>
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -13,21 +24,26 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     
+    <link rel="stylesheet" href="https://ui.dualsfwshield.be/DFWS-Core/css/dfws-core.css" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dfws-adapter.css">
 </head>
 <body>
 
     <header class="main-header">
         <div class="header-container" style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1200px; margin: 0 auto;">
-            <div class="logo">
-                <i class="fa-solid fa-fingerprint"></i> <span data-t="title">PersonnalityTest</span>
+            <div class="logo" style="display:flex;align-items:center;gap:10px;">
+                <img src="icon.svg" alt="DFWPersona" style="width:30px;height:30px;border-radius:8px;">
+                <span>DFWPersona</span>
             </div>
             <nav class="nav-container">
                 <button class="nav-btn active" id="nav-home-btn" data-t="navHome">Accueil</button>
                 <button class="nav-btn" id="nav-types-btn" data-t="navTypes">Types</button>
-                <div class="controls" style="display: flex; gap: 10px; align-items: center; margin-left: 15px;">
+                <div class="controls" style="display: flex; gap: 8px; align-items: center; margin-left: 12px;">
                     <button id="lang-toggle" class="icon-btn" style="font-weight: bold; font-size: 0.8rem;">FR</button>
                     <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+                    <button type="button" id="btn-dfwpersona-appearance" class="icon-btn" title="Apparence &amp; Thème DFWS" aria-label="Apparence &amp; Thème DFWS">🎨</button>
+                    <button type="button" id="btn-dfwpersona-switcher" class="icon-btn" title="Suite DFWApps" aria-label="Suite DFWApps">⊞</button>
                 </div>
             </nav>
         </div>
@@ -161,5 +177,6 @@
     </main>
 
     <script type="module" src="script.js"></script>
+    <script type="module" src="dfws-bridge.js"></script>
 </body>
 </html>
